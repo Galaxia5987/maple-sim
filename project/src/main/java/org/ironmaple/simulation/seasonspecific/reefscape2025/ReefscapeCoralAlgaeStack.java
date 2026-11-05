@@ -2,13 +2,14 @@ package org.ironmaple.simulation.seasonspecific.reefscape2025;
 
 import static org.wpilib.units.Units.*;
 
-import org.wpilib.math.geometry.*;
-import org.wpilib.math.kinematics.ChassisVelocities;
 import java.util.List;
 import org.dyn4j.geometry.Circle;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.gamepieces.GamePieceOnFieldSimulation;
 import org.ironmaple.utils.mathutils.GeometryConvertor;
+import org.ironmaple.utils.mathutils.MapleCommonMath;
+import org.wpilib.math.geometry.*;
+import org.wpilib.math.kinematics.ChassisVelocities;
 
 /**
  *
@@ -59,7 +60,7 @@ public class ReefscapeCoralAlgaeStack extends GamePieceOnFieldSimulation {
     }
 
     private Rotation2d velocityDirection() {
-        return velocity().getAngle();
+        return MapleCommonMath.getAngle(velocity());
     }
 
     private Translation2d stackPosition() {

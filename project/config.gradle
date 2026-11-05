@@ -160,7 +160,7 @@ ext.includeStandardZipFormat = { task, value ->
                 task.from(binary.sharedLibraryLinkFile) {
                     into nativeUtils.getPlatformPath(binary) + '/shared'
                 }
-            } else  if (binary instanceof StaticLibraryBinarySpec) {
+            } else if (binary instanceof StaticLibraryBinarySpec) {
                 task.dependsOn binary.tasks.createStaticLib
                 task.from(binary.staticLibraryFile) {
                     into nativeUtils.getPlatformPath(binary) + '/static'

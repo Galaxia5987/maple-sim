@@ -2,6 +2,11 @@ package org.ironmaple.simulation.seasonspecific.reefscape2025;
 
 import static org.wpilib.units.Units.*;
 
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.gamepieces.GamePieceOnFieldSimulation;
+import org.ironmaple.simulation.gamepieces.GamePieceProjectile;
+import org.ironmaple.utils.FieldMirroringUtils;
+import org.ironmaple.utils.mathutils.MapleCommonMath;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -10,10 +15,6 @@ import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.simulation.gamepieces.GamePieceOnFieldSimulation;
-import org.ironmaple.simulation.gamepieces.GamePieceProjectile;
-import org.ironmaple.utils.FieldMirroringUtils;
 
 public class ReefscapeCoralOnFly extends GamePieceProjectile {
     public ReefscapeCoralOnFly(
@@ -61,7 +62,7 @@ public class ReefscapeCoralOnFly extends GamePieceProjectile {
                         pos,
                         new Translation2d(),
                         new ChassisVelocities(3.0, 0, 0).toFieldRelative(rot),
-                        rot.rotateBy(Rotation2d.kCCW_90deg),
+                        rot.rotateBy(Rotation2d.CCW_90DEG),
                         Centimeters.of(98),
                         MetersPerSecond.of(0),
                         Degrees.of(0))
@@ -92,7 +93,7 @@ public class ReefscapeCoralOnFly extends GamePieceProjectile {
                         getPositionAtTime(super.launchedTimer.get()).getZ()),
                 new Pose2d(
                         getPositionAtTime(launchedTimer.get()).toTranslation2d(),
-                        initialLaunchingVelocity.getAngle()),
+                        MapleCommonMath.getAngle(initialLaunchingVelocity)),
                 super.initialLaunchingVelocity));
     }
 }
