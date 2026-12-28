@@ -4,13 +4,13 @@ plugins {
     id 'google-test'
     id("com.diffplug.spotless") version "8.11.0"
     id "org.wpilib.WPILibRepositoriesPlugin" version "2027.0.0"
-    id 'org.wpilib.NativeUtils' version '2027.9.0'
+    id 'org.wpilib.NativeUtils' version '2027.16.4'
     id 'org.wpilib.GradleJni' version '2027.0.0'
     id 'org.wpilib.GradleVsCode' version '2027.0.0'
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 
-ext.wpilibVersion = "2027.0.0-alpha-8"
+ext.wpilibVersion = "2027.1-1.0-beta"
 
 repositories {
     mavenCentral()
@@ -52,7 +52,7 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-annotations:2.19.2"
     implementation "com.fasterxml.jackson.core:jackson-core:2.19.2"
     implementation "com.fasterxml.jackson.core:jackson-databind:2.19.2"
-    implementation 'org.wpilib.thirdparty.opencv:opencv-java:2027-4.13.0-3'
+    implementation 'org.wpilib.thirdparty.opencv:opencv-java:2027-4.13.0-4'
 }
 
 // Set up exports properly
